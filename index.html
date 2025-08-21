@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+     @import url('https://fonts.googleapis.com/css2?family=Italianno&display=swap');
+     @import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap');
+        *{
+            padding: 0;
+            margin: 0;
+            border: 0;
+        }
+
+        h1{
+            font-family: "Italianno", cursive;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 55px;
+        }
+
+        h2{
+            font-family: "Italianno", cursive;
+  font-weight: 400;
+  font-style: normal;
+  text-align: center;
+  font-size: 32px;
+        }
+
+            h3{
+                 font-family: "Roboto Mono", monospace;
+                text-align: center;
+            }
+
+
+.night-sky {
+  position: relative;
+  min-height: 100vh;
+
+  /* Degradê do céu noturno */
+  background: radial-gradient(1200px 600px at 70% -10%, #1b234a 0%, rgba(27,35,74,0) 50%) ,
+              radial-gradient(900px 500px at 10% 20%, #0d1433 0%, rgba(13,20,51,0) 60%) ,
+              linear-gradient(#050816, #02010a 60%, #000008 100%);
+  overflow: hidden;
+  color: #eaeefb; /* texto de exemplo */
+}
+
+/* Camadas de estrelas — usam 1px/2px/3px e “se multiplicam” com box-shadow */
+.night-sky .stars,
+.night-sky .stars2,
+.night-sky .stars3 {
+  position: absolute;
+  top: 0; left: 0;
+  width: 1px; height: 1px; /* base da estrela */
+  background: transparent;
+  animation: twinkle 6s infinite ease-in-out;
+  opacity: 0.9;
+}
+
+/* estrelas pequenas (muitas) */
+.night-sky .stars {
+  box-shadow:
+    12vw 8vh #ffffff, 22vw 18vh #dbe4ff, 35vw 12vh #ffffff, 48vw 6vh #cfe1ff,
+    57vw 22vh #ffffff, 66vw 10vh #dbe4ff, 74vw 16vh #ffffff, 85vw 5vh #e6eeff,
+    5vw 32vh #ffffff, 16vw 28vh #cfe1ff, 28vw 35vh #ffffff, 41vw 30vh #e8f0ff,
+    55vw 36vh #ffffff, 67vw 33vh #dbe4ff, 79vw 29vh #ffffff, 91vw 34vh #f2f6ff,
+    8vw 48vh #ffffff, 19vw 44vh #cfe1ff, 32vw 52vh #ffffff, 45vw 46vh #e6eeff,
+    59vw 49vh #ffffff, 71vw 43vh #dbe4ff, 83vw 55vh #ffffff, 94vw 47vh #f2f6ff,
+    10vw 66vh #ffffff, 23vw 62vh #dbe4ff, 37vw 70vh #ffffff, 49vw 64vh #e6eeff,
+    61vw 68vh #ffffff, 72vw 60vh #dbe4ff, 86vw 73vh #ffffff, 95vw 66vh #f2f6ff;
+}
+
+/* médias (um pouco mais brilhantes) */
+.night-sky .stars2 {
+  width: 2px; height: 2px;
+  filter: drop-shadow(0 0 2px #cfe1ff);
+  animation-duration: 7s;
+  box-shadow:
+    14vw 14vh #ffffff, 27vw 21vh #e6eeff, 53vw 18vh #ffffff, 68vw 24vh #f2f6ff,
+    81vw 14vh #ffffff, 12vw 40vh #e6eeff, 36vw 45vh #ffffff, 58vw 41vh #f2f6ff,
+    76vw 39vh #ffffff, 20vw 58vh #e6eeff, 44vw 61vh #ffffff, 63vw 57vh #f2f6ff,
+    82vw 63vh #ffffff, 26vw 78vh #e6eeff, 55vw 80vh #ffffff, 74vw 74vh #f2f6ff;
+}
+
+/* grandes (bem poucas) */
+.night-sky .stars3 {
+  width: 3px; height: 3px;
+  filter: drop-shadow(0 0 3px #e8f0ff);
+  animation-duration: 8s;
+  box-shadow:
+    18vw 10vh #ffffff, 52vw 26vh #ffffff,
+    88vw 32vh #ffffff, 30vw 72vh #ffffff,
+    62vw 76vh #ffffff, 90vw 58vh #ffffff;
+}
+
+/* Leve brilho/“piscada” */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.85; transform: translateZ(0); }
+  40% { opacity: 0.35; }
+  50% { opacity: 0.95; }
+  60% { opacity: 0.5; }
+}
+
+/* opcional: uma leve névoa/galáxia */
+.night-sky::after {
+  content: "";
+  position: absolute; inset: -10% -10% -5% -10%;
+  background:
+    radial-gradient(600px 300px at 80% 20%, rgba(86,110,255,0.08) 0%, transparent 60%),
+    radial-gradient(500px 260px at 20% 70%, rgba(146,92,255,0.08) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+/* inserir as camadas dentro do container */
+.night-sky::before {
+  content: "";
+}
+
+/* coloque os elementos das estrelas no DOM */
+.night-sky .stars,
+.night-sky .stars2,
+.night-sky .stars3 { z-index: 0; }
+
+.countup {
+ position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  font-family: "Orbitron", sans-serif;
+  margin: 5vh auto;
+  padding: 0 1rem;
+  width: 100%;
+  max-width: 100vw;
+  overflow: hidden; /* impede corte */
+}
+
+.countup div {
+  flex: 1 1 auto;
+  max-width: 90px; 
+  min-width: 60px; /* tamanho mínimo */
+  display: flex;
+  flex-direction: column;
+  
+ 
+}
+
+.countup span {
+font-size: clamp(1.2rem, 5vw, 2rem); /* adapta à tela */
+  font-weight: bold;
+  color: #eaf2ff;
+  text-shadow: 0 0 10px #9cf, 0 0 20px #6cf;
+}
+
+.countup p {
+    font-size: clamp(0.6rem, 2vw, 0.9rem);
+  margin-top: 0.3rem;
+  opacity: 0.8;}
+
+@keyframes glow {
+  from { box-shadow: 0 0 10px rgba(150, 200, 255, 0.4); }
+  to   { box-shadow: 0 0 25px rgba(150, 200, 255, 0.8); }
+}
+
+@media (max-width: 420px) {
+  .countup {
+    gap: 0.5rem;
+    font-size: 1.5rem;
+  }
+  .countup span {
+    font-size: 1.6rem;
+  }
+  .countup div {
+    flex: 1 1 70px;
+    padding: 0.8rem;
+  }
+}
+
+
+.inverno{
+    color: #6cf;
+    font-size: 28px;
+   
+}
+
+.screen {
+  height: 100vh; /* tela inteira */
+  display: flex;
+  flex-direction: column; /* conteúdo em coluna */
+  justify-content: center; /* centraliza verticalmente */
+  align-items: center;     /* centraliza horizontalmente */
+  text-align: center;      /* alinha texto ao centro */
+  padding: 1rem;           /* espaço interno opcional */
+}
+
+footer {
+  position: fixed;
+  bottom: 2rem;
+  width: 100%;
+  text-align: center;
+  z-index: 10;
+}
+
+#scrollDown {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 3rem;
+  color: #6cf;
+  animation: bounce 2s infinite;
+}
+
+.lua{
+    color:rgb(123, 130, 137);
+    font-weight: bold;
+    font-size: 32px;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-10px); }
+  60% { transform: translateY(-5px); }
+}
+.card {
+  position: relative;
+  z-index: 1;
+  max-width: 600px;
+  margin: 4vh auto;
+  padding: 2rem;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.05); /* leve transparência */
+  backdrop-filter: blur(6px); /* efeito glassmorphism */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 25px rgba(150, 200, 255, 0.2);
+  text-align: center;
+  font-family: "Roboto Mono", monospace;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #eaf2ff;
+  animation: fadeIn 2s ease;
+}
+
+.card p {
+  margin: 0;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+    </style>
+</head>
+<body>
+  <div class="night-sky">
+  <i class="stars"></i>
+  <i class="stars2"></i>
+  <i class="stars3"></i>
+
+  <!-- Primeira tela -->
+  <div class="screen">
+    <header>
+      <h1>Para Rafa!</h1>
+    </header>
+
+    <h2>A gente se conhece á</h2>
+
+    <div class="countup">
+      <div><span id="days">00</span><p>Dias</p></div>
+      <div><span id="hours">00</span><p>Horas</p></div>
+      <div><span id="minutes">00</span><p>Min</p></div>
+      <div><span id="seconds">00</span><p>Seg</p></div>
+    </div>
+  </div>
+  <footer>
+  <button id="scrollDown">⬇️</button>
+</footer>
+
+
+  <!-- Segunda tela -->
+  <div class="screen">
+    <h3>Nossa história começou no <span class="inverno">INVERNO ❄️</span><br>No frio, surgiram os primeiros sorrisos.</h3>
+  </div>
+
+  <div class="screen">
+    <h3>Naquele noite(dia), a lua estava<span class="lua"> <br>Nova</span></h3>
+    <img src="ChatGPT_Image_20_de_ago._de_2025__22_45_08-removebg-preview.png" alt="">
+  </div>
+  <div class="screen"></div>
+  <div class="card">
+  <p>
+    Oii, eu ia te mostrar isso junto com o seu presente de aniversário, mas acho que você está precisando sorrir um pouco hoje. Só queria tentar te descrever nesse tempo em que a gente se conhece. Queria dizer que você é uma pessoa incrível, tudo em você é incrível: seu olhar, seu cabelo, seu sorriso, sua risada...
+
+Você é alguém que se importa com o seu trabalho, que ama o que faz. Mesmo que a escola jogue muitas responsabilidades em você, muitas vezes coisas que deveriam ser feitas por outras pessoas, ainda assim você faz porque tem dó dos alunos. São palavras suas mesmo: "eles não têm culpa". E isso mostra muito do seu caráter, mostra quem você é de verdade.
+
+Eu te agradeço por sempre me responder, porque com a sua rotina e com tudo o que você precisa fazer, arranjar um tempo pra mim é surreal. Não sei se consegui terminar isso a tempo, mas vai dar tudo certo na sua prova hoje, vai dar certo no trabalho de segunda, no seu aniversário e na sua palestra, porque você é capaz de tudo.
+
+Enfim, era só isso mesmo. Sei que você deve estar chateada comigo, mas eu queria te fazer sorrir hoje também. Não queria que você dormisse chateada comigo e sem eu ter arrancado pelo menos um sorriso seu. Bom, espero ter conseguido, né? Kkkkk 🫶🏻
+  </p>
+  </div>
+</div>
+</div>
+
+
+</body>
+
+<script>
+// Ponto de partida (pode ser "agora" ou uma data fixa)
+// Ponto de partida fixo: 27 de julho de 2025 às 07:00
+const startDate = new Date("Jul 27, 2025 07:00:00").getTime(); 
+
+function updateCountUp() {
+  const now = new Date().getTime();
+  const distance = now - startDate; // tempo decorrido
+
+  if (distance < 0) {
+    document.querySelector(".countup").innerHTML = "<h2>Ainda não começou ⏳</h2>";
+    return;
+  }
+
+  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+  const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+  document.getElementById("days").innerText = String(days).padStart(2, "0");
+  document.getElementById("hours").innerText = String(hours).padStart(2, "0");
+  document.getElementById("minutes").innerText = String(minutes).padStart(2, "0");
+  document.getElementById("seconds").innerText = String(seconds).padStart(2, "0");
+}
+
+// Atualiza a cada segundo
+setInterval(updateCountUp, 1000);
+updateCountUp();
+
+// Seleciona todas as telas
+const screens = document.querySelectorAll('.screen');
+let currentScreen = 0;
+
+document.getElementById('scrollDown').addEventListener('click', () => {
+  currentScreen++;
+  if (currentScreen >= screens.length) currentScreen = screens.length - 1; // não passa do final
+
+  screens[currentScreen].scrollIntoView({ behavior: 'smooth' });
+});
+
+</script>
+</html>
